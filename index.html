@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Expense & Budget Tracker</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>💰 Smart Expense & Budget Tracker</h1>
+        <div class="small">Frontend: pink / black / grey / white • Backend-aware</div>
+      </div>
+      <div class="small">Live Dashboard</div>
+    </header>
+
+    <main class="main-grid">
+      <!-- LEFT -->
+      <section class="card">
+        <div class="row space-between">
+          <div>
+            <strong>Add Expense</strong>
+            <div class="small">Track daily spending</div>
+          </div>
+          <div>
+            <button id="clearAll" class="btn-ghost">Clear All</button>
+          </div>
+        </div>
+
+        <form id="expenseForm" class="form">
+          <div class="form-row">
+            <label>Date
+              <input type="date" id="eDate" required>
+            </label>
+            <label>Amount (₹)
+              <input type="number" id="eAmount" min="0.01" step="0.01" placeholder="0.00" required>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Category
+              <select id="eCategory" required>
+                <option value="" disabled selected>Choose</option>
+                <option>Food</option>
+                <option>Transport</option>
+                <option>Bills</option>
+                <option>Shopping</option>
+                <option>Entertainment</option>
+                <option>Health</option>
+                <option>Education</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <div style="min-width:120px;display:flex;align-items:flex-end;">
+              <button type="submit" class="btn">Add Expense</button>
+            </div>
+          </div>
+
+          <label>Description
+            <textarea id="eDesc" rows="2" placeholder="Optional note about this expense..."></textarea>
+          </label>
+        </form>
+
+        <hr>
+
+        <div class="row space-between">
+          <strong>Recent Expenses</strong>
+          <div class="small">Total:
+            <span class="accent">₹<span id="totalAmount">0.00</span></span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="expenseTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Note</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="expenseBody">
+              <tr>
+                <td colspan="5" class="empty-state">No expenses recorded yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row gap">
+          <button id="analyzeBtn" class="btn-secondary">🤖 Get AI Insights</button>
+          <button id="exportCsv" class="btn-secondary">📊 Export CSV</button>
+        </div>
+
+        <div id="insightsArea" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- RIGHT -->
+      <aside>
+        <div class="card">
+          <div class="row space-between">
+            <div>
+              <strong>Monthly Budget</strong>
+              <div class="small">Set spending limit</div>
+            </div>
+            <div>
+              <input id="budgetInput" class="budget-input" type="number" placeholder="₹0" min="0" step="100">
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="pill status-neutral">
+              <div class="small">This month spent</div>
+              <div class="value">₹<span id="monthSpent">0.00</span></div>
+            </div>
+            <div id="remainingPill" class="pill status-neutral">
+              <div class="small">Remaining</div>
+              <div class="value">₹<span id="remainingAmt">0.00</span></div>
+            </div>
+            <div class="pill">
+              <div class="small">Top category</div>
+              <div class="value" id="topCategory">-</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <canvas id="categoryChart" height="180"></canvas>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <strong>Monthly Trend</strong>
+          <div class="small">Last 6 months spending pattern</div>
+          <div style="margin-top:12px;">
+            <canvas id="monthlyChart" height="180"></canvas>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Made for learning • Data stored securely with backend persistence</footer>
+  </div>
+
+  <!-- Link JS -->
+  <script src="script.js"></script>
+</body>
+
+</html>
